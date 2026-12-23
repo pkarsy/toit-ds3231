@@ -272,14 +272,14 @@ class Ds3231:
   Enables the battery-backed sqw.
   */
   enable-battery-backed-sqw -> none :
-    set-value-with-mask --register=0x0e --value=0b0_1_000000 --mask=0x0_1_000000
+    set-value-with-mask --register=0x0e --value=0b0_1_000000 --mask=0b0_1_000000
 
   /**
   Disables the battery-backed sqw.
   This is the default DS3231 setting.
   */
   disable-battery-backed-sqw -> none :
-    set-value-with-mask --register=0x0e --value=0b0_0_000000 --mask=0x0_1_000000
+    set-value-with-mask --register=0x0e --value=0b0_0_000000 --mask=0b0_1_000000
 
   /** Returns the temperature in celsius.
 
