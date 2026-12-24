@@ -1,0 +1,6 @@
+sdk: ^2.0.0-alpha.176
+prefixes:
+  ds3231: toit-ds3231
+packages:
+  toit-ds3231:
+    path: ..
