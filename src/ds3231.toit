@@ -576,20 +576,27 @@ class AlarmSpec:
 
   /**
   Creates a copy of the object with supplied properties changed.
+
+  Fields that match any value stay like this, unless they are given.
   */
   with -> AlarmSpec
       --hour/int?=null
       --minute/int?=null
       --second/int?=null
       --day/int?=null
-      --weekly/int?=null:
+      --weekly/bool?=null:
+    if hour == null and (must-match HOURS-BYTE_): hour = this.hour
+    if minute == null and (must-match MINUTES-BYTE_): minute = this.minute
+    if second == null and (must-match SECONDS-BYTE_): second = this.second
+    if day == null and must-day-match: day = this.day
+    if weekly == null: weekly = is-weekly
 
     return AlarmSpec
-        --hour=(hour or this.hour)
-        --minute=(minute or this.minute)
-        --second=(second or this.second)
-        --day=(day or this.day)
-        --weekly=(weekly or this.is-weekly)
+        --hour=hour
+        --minute=minute
+        --second=second
+        --day=day
+        --weekly=(day == null ? null : weekly)
 
   static encode-field_ value/int? -> int:
     if value == null: return 0x80
